@@ -1172,25 +1172,17 @@
   function loadImage(src) {
     return new Promise((resolve, reject) => {
       const img = new Image();
+      img.crossOrigin = 'anonymous';
       img.onload = () => resolve(img);
-      img.onerror = reject;
+      img.onerror = () => reject(new Error(`Falha ao carregar ${src}`));
       img.src = src;
     });
   }
 
-  function drawRoundedRect(ctx, x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
-  }
-
-  function drawCoverImage(ctx, img, x, y, w, h, r) {
+  function drawCoverImage(ctx, img, x, y, w, h) {
     ctx.save();
-    drawRoundedRect(ctx, x, y, w, h, r);
+    ctx.beginPath();
+    ctx.rect(x, y, w, h);
     ctx.clip();
     const scale = Math.max(w / img.width, h / img.height);
     const dw = img.width * scale;
@@ -1199,18 +1191,36 @@
     ctx.restore();
   }
 
+  let lastCardBlobUrl = null;
+  let lastCardFile = null;
+
+  function triggerBlobDownload(blobUrl, filename) {
+    const a = document.createElement('a');
+    a.href = blobUrl;
+    a.download = filename;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => a.remove(), 200);
+  }
+
   async function downloadStoriesCard() {
     const btn = document.getElementById('downloadCardBtn');
     const orig = btn.innerHTML;
+    btn.disabled = true;
     btn.innerHTML = '<span>⏳ Gerando imagem Stories...</span>';
 
     try {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+
       const canvas = document.createElement('canvas');
       canvas.width = 1080;
       canvas.height = 1920;
       const ctx = canvas.getContext('2d');
 
-      // Flat jet-ink background + halftone dot grid (anti-AI Spotify Wrapped aesthetic)
+      // Flat jet-ink background + halftone dot grid
       ctx.fillStyle = '#111111';
       ctx.fillRect(0, 0, 1080, 1920);
 
@@ -1223,7 +1233,7 @@
         }
       }
 
-      // Top & bottom caution/mixtape stripes
+      // Top & bottom stripes
       ctx.fillStyle = '#ffe81f';
       ctx.fillRect(0, 0, 1080, 26);
       ctx.fillStyle = '#1ed760';
@@ -1231,32 +1241,32 @@
 
       // Hard offset shadow + crisp cream zine poster card
       ctx.fillStyle = '#1ed760';
-      ctx.fillRect(92, 142, 932, 1660);
+      ctx.fillRect(92, 132, 932, 1668);
 
       ctx.fillStyle = '#fbf9f4';
-      ctx.fillRect(72, 122, 932, 1660);
+      ctx.fillRect(72, 112, 932, 1668);
       ctx.lineWidth = 7;
       ctx.strokeStyle = '#111111';
-      ctx.strokeRect(72, 122, 932, 1660);
+      ctx.strokeRect(72, 112, 932, 1668);
 
       // Header rule
       ctx.fillStyle = '#111111';
-      ctx.fillRect(118, 174, 290, 54);
+      ctx.fillRect(118, 162, 286, 54);
       ctx.fillStyle = '#ffe81f';
       ctx.font = '700 26px "Space Mono", monospace';
-      ctx.fillText('WRAPPED ’26', 150, 210);
+      ctx.fillText('WRAPPED ’26', 148, 198, 230);
 
       ctx.fillStyle = '#f22b29';
       ctx.font = '700 24px "Space Mono", monospace';
       ctx.textAlign = 'right';
-      ctx.fillText('SIDE A // GARANHUNS', 956, 210);
+      ctx.fillText('SIDE A // GARANHUNS', 956, 198, 420);
       ctx.textAlign = 'left';
 
       ctx.fillStyle = '#111111';
-      ctx.font = '400 72px "Archivo Black", Impact, sans-serif';
-      ctx.fillText('UZ🅱️OYZINHOS', 118, 316);
+      ctx.font = '400 70px "Archivo Black", Impact, sans-serif';
+      ctx.fillText('UZ🅱️OYZINHOS', 118, 304, 840);
 
-      ctx.fillRect(118, 342, 840, 5);
+      ctx.fillRect(118, 330, 840, 5);
 
       const imgs = await Promise.all([
         loadImage('assets/photos/foto-07.jpg'),
@@ -1270,108 +1280,168 @@
       imgs.forEach((im, i) => {
         const px = 118 + i * (photoW + gap);
         ctx.fillStyle = '#111111';
-        ctx.fillRect(px + 6, 380, photoW, 226);
-        drawCoverImage(ctx, im, px, 374, photoW, 226, 0);
+        ctx.fillRect(px + 6, 368, photoW, 224);
+        drawCoverImage(ctx, im, px, 362, photoW, 224);
         ctx.lineWidth = 4;
         ctx.strokeStyle = '#111111';
-        ctx.strokeRect(px, 374, photoW, 226);
+        ctx.strokeRect(px, 362, photoW, 224);
       });
 
       // Top Rolês
       ctx.fillStyle = '#f22b29';
       ctx.font = '700 24px "Space Mono", monospace';
-      ctx.fillText('TOP ROLÊS DE 2026', 118, 668);
+      ctx.fillText('TOP ROLÊS DE 2026', 118, 656, 840);
 
       ctx.fillStyle = '#111111';
-      ctx.font = '700 34px "Space Grotesk", sans-serif';
-      ctx.fillText('01. Vaquejada de Garanhuns', 118, 722);
-      ctx.fillText('02. Viva Dominguinhos (Xand Avião)', 118, 774);
-      ctx.fillText('03. FIG (Noite de Felipe Amorim)', 118, 826);
-      ctx.fillText('04. Carnaval 2026 (0 drone 🚁)', 118, 878);
+      ctx.font = '700 33px "Space Grotesk", sans-serif';
+      ctx.fillText('01. Vaquejada de Garanhuns', 118, 708, 840);
+      ctx.fillText('02. Viva Dominguinhos (Xand Avião)', 118, 760, 840);
+      ctx.fillText('03. FIG (Noite de Felipe Amorim)', 118, 812, 840);
+      ctx.fillText('04. Carnaval 2026 (0 drone 🚁)', 118, 864, 840);
 
-      // QG + Hino brutalist boxes
+      // QG + Vídeo do Ano brutalist boxes
       ctx.fillStyle = '#111111';
-      ctx.fillRect(126, 932, 405, 204);
+      ctx.fillRect(126, 918, 405, 200);
       ctx.fillStyle = '#ff5a1f';
-      ctx.fillRect(118, 924, 405, 204);
+      ctx.fillRect(118, 910, 405, 200);
       ctx.lineWidth = 5;
       ctx.strokeStyle = '#111111';
-      ctx.strokeRect(118, 924, 405, 204);
+      ctx.strokeRect(118, 910, 405, 200);
 
       ctx.fillStyle = '#111111';
-      ctx.font = '700 21px "Space Mono", monospace';
-      ctx.fillText('📍 QG OFICIAL', 146, 972);
-      ctx.font = '400 32px "Archivo Black", sans-serif';
-      ctx.fillText('VILLA & RESENHA', 146, 1028);
+      ctx.font = '700 20px "Space Mono", monospace';
+      ctx.fillText('📍 QG OFICIAL', 144, 956, 355);
+      ctx.font = '400 30px "Archivo Black", sans-serif';
+      ctx.fillText('VILLA & RESENHA', 144, 1010, 355);
       ctx.fillStyle = '#fbf9f4';
-      ctx.font = '700 26px "Space Grotesk", sans-serif';
-      ctx.fillText('15 aparições no ano', 146, 1084);
-
-      ctx.fillStyle = '#111111';
-      ctx.fillRect(561, 932, 405, 204);
-      ctx.fillStyle = '#1ed760';
-      ctx.fillRect(553, 924, 405, 204);
-      ctx.strokeRect(553, 924, 405, 204);
-
-      ctx.fillStyle = '#111111';
-      ctx.font = '700 21px "Space Mono", monospace';
-      ctx.fillText('🎬 VÍDEO DO ANO', 581, 972);
-      ctx.font = '400 32px "Archivo Black", sans-serif';
-      ctx.fillText('JP DO MILHO 🅱️', 581, 1028);
       ctx.font = '700 25px "Space Grotesk", sans-serif';
-      ctx.fillText('Mais vestiu a camisa', 581, 1084);
+      ctx.fillText('15 aparições no ano', 144, 1064, 355);
+
+      ctx.fillStyle = '#111111';
+      ctx.fillRect(561, 918, 405, 200);
+      ctx.fillStyle = '#1ed760';
+      ctx.fillRect(553, 910, 405, 200);
+      ctx.strokeRect(553, 910, 405, 200);
+
+      ctx.fillStyle = '#111111';
+      ctx.font = '700 20px "Space Mono", monospace';
+      ctx.fillText('🎬 VÍDEO DO ANO', 579, 956, 355);
+      ctx.font = '400 30px "Archivo Black", sans-serif';
+      ctx.fillText('JP DO MILHO 🅱️', 579, 1010, 355);
+      ctx.font = '700 24px "Space Grotesk", sans-serif';
+      ctx.fillText('Mais vestiu a camisa', 579, 1064, 355);
 
       // Balanço 2026 bar
       ctx.fillStyle = '#111111';
-      ctx.fillRect(118, 1172, 840, 104);
+      ctx.fillRect(118, 1154, 840, 112);
       ctx.fillStyle = '#ffe81f';
-      ctx.font = '700 22px "Space Mono", monospace';
-      ctx.fillText('BALANÇO 2026', 146, 1212);
+      ctx.font = '700 21px "Space Mono", monospace';
+      ctx.fillText('BALANÇO 2026', 144, 1194, 790);
       ctx.fillStyle = '#fbf9f4';
-      ctx.font = '700 29px "Space Grotesk", sans-serif';
-      ctx.fillText('43 rolês  •  +106k gastos  •  3 batidas  •  121 fofocas', 146, 1254);
+      ctx.font = '700 27px "Space Grotesk", sans-serif';
+      ctx.fillText('43 rolês • +106k gastos • 3 batidas • 121 fofocas • 0 mulheres', 144, 1240, 790);
 
       // Bordões
       ctx.fillStyle = '#f22b29';
       ctx.font = '700 22px "Space Mono", monospace';
-      ctx.fillText('💬 TOP BORDÕES', 118, 1332);
+      ctx.fillText('💬 TOP BORDÕES', 118, 1322, 840);
       ctx.fillStyle = '#111111';
-      ctx.font = '700 26px "Space Grotesk", sans-serif';
-      ctx.fillText('“ohhhhmds não é safada não, qm é sou eu” • “hoje é casa”', 118, 1378);
-      ctx.fillText('“xupaobagui” • “esse cara é louco” • “fexabocaxum”', 118, 1418);
+      ctx.font = '700 25px "Space Grotesk", sans-serif';
+      ctx.fillText('“ohhhhmds não é safada não, qm é sou eu” • “hoje é casa”', 118, 1368, 840);
+      ctx.fillText('“xupaobagui” • “esse cara é louco” • “fexabocaxum”', 118, 1408, 840);
 
       // Final Blessing sticker box
       ctx.fillStyle = '#111111';
-      ctx.fillRect(128, 1476, 840, 168);
+      ctx.fillRect(128, 1464, 840, 166);
       ctx.fillStyle = '#ffe81f';
-      ctx.fillRect(118, 1466, 840, 168);
+      ctx.fillRect(118, 1454, 840, 166);
       ctx.lineWidth = 6;
       ctx.strokeStyle = '#111111';
-      ctx.strokeRect(118, 1466, 840, 168);
+      ctx.strokeRect(118, 1454, 840, 166);
 
       ctx.fillStyle = '#111111';
-      ctx.font = '400 48px "Archivo Black", Impact, sans-serif';
+      ctx.font = '400 44px "Archivo Black", Impact, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('🙏 DEUS BLINDA UZ🅱️OYZINHOS', 538, 1568);
+      ctx.fillText('🙏 DEUS BLINDA UZ🅱️OYZINHOS', 538, 1554, 790);
 
-      ctx.font = '700 22px "Space Mono", monospace';
+      ctx.font = '700 21px "Space Mono", monospace';
       ctx.fillStyle = '#555555';
-      ctx.fillText('RETROSPECTIVA 2026 • 11 DIRETORES • 27 REGISTROS', 538, 1726);
+      ctx.fillText('RETROSPECTIVA 2026 • 11 DIRETORES • 27 REGISTROS', 538, 1716, 840);
 
-      const url = canvas.toDataURL('image/png');
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'uzboyzinhos-wrapped-2026.png';
-      a.click();
-      showToast('Card salvo! Só postar nos Stories 📸');
-    } catch {
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+      if (!blob) throw new Error('Falha ao gerar PNG');
+
+      if (lastCardBlobUrl) URL.revokeObjectURL(lastCardBlobUrl);
+      lastCardBlobUrl = URL.createObjectURL(blob);
+      try {
+        lastCardFile = new File([blob], 'uzboyzinhos-wrapped-2026.png', { type: 'image/png' });
+      } catch {
+        lastCardFile = null;
+      }
+
+      // Open preview modal so it ALWAYS works on iOS, Android, WhatsApp in-app browser & Desktop
+      const modal = document.getElementById('cardModal');
+      const previewImg = document.getElementById('cmPreviewImg');
+      const dlLink = document.getElementById('cmDownloadLink');
+      const nativeShareBtn = document.getElementById('cmNativeShareBtn');
+
+      previewImg.src = lastCardBlobUrl;
+      dlLink.href = lastCardBlobUrl;
+      dlLink.download = 'uzboyzinhos-wrapped-2026.png';
+
+      if (lastCardFile && navigator.canShare && navigator.canShare({ files: [lastCardFile] })) {
+        nativeShareBtn.style.display = 'block';
+      } else {
+        nativeShareBtn.style.display = 'none';
+      }
+
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+
+      // Also kick off immediate download for desktop/Android browsers
+      triggerBlobDownload(lastCardBlobUrl, 'uzboyzinhos-wrapped-2026.png');
+      showToast('Card gerado! Confira ou baixe agora 📸');
+    } catch (err) {
+      console.error('Erro ao gerar card:', err);
       showToast('Tire um print desta tela para postar nos Stories 📸');
     } finally {
+      btn.disabled = false;
       btn.innerHTML = orig;
     }
   }
 
   function setupFinale() {
+    const modal = document.getElementById('cardModal');
+    const closeBtn = document.getElementById('cmClose');
+    const nativeShareBtn = document.getElementById('cmNativeShareBtn');
+
+    const closeModal = () => {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+    };
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+    }
+
+    if (nativeShareBtn) {
+      nativeShareBtn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        if (lastCardFile && navigator.share) {
+          try {
+            await navigator.share({
+              files: [lastCardFile],
+              title: 'Retrospectiva uz🅱️oyzinhos 2026',
+              text: '🙏 Deus blinda uz🅱️oyzinhos'
+            });
+          } catch {}
+        }
+      });
+    }
+
     document.getElementById('downloadCardBtn').addEventListener('click', (e) => {
       e.stopPropagation();
       downloadStoriesCard();
