@@ -40,19 +40,6 @@ body {
   overscroll-behavior: none;
 }
 
-/* Offscreen compliant YouTube IFrame Player host */
-.yt-audio-host {
-  position: fixed;
-  width: 200px;
-  height: 200px;
-  opacity: 0;
-  pointer-events: none;
-  left: -9999px;
-  top: -9999px;
-  overflow: hidden;
-  z-index: -1;
-}
-
 /* Desktop tactile print-desk backdrop (no blurry AI orbs) */
 .ambient-bg {
   position: fixed;

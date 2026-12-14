@@ -4,73 +4,50 @@
   /* =========================================================
      DATA
      ========================================================= */
-  const YT_VIDEO_ID = 'rnYsg2a5_xQ'; // Rey Vaqueiro - Super Herói (Ao Vivo)
   const SLIDE_TRACKS = {
     opening: {
-      videoId: 'YVY-80RKA6E',
-      start: 104, // 1:44
-      end: 120,   // 2:00
-      label: '🎵 Trilha de Abertura (1:44 – 2:00)'
+      src: 'assets/audio/01-abertura.mp3',
+      label: '🎵 Trilha de Abertura'
     },
     stats: {
-      videoId: 'A53-HLvi1lQ',
-      start: 60, // 1:00
-      end: 85,   // 1:25
-      label: '🎵 Trilha Os Números do Ano (1:00 – 1:25)'
+      src: 'assets/audio/02-numeros.mp3',
+      label: '🎵 Os Números do Ano'
     },
     qg: {
-      videoId: 'iO_EfwZO8O0',
-      start: 47, // 0:47
-      end: 67,   // 1:07
-      label: '🎵 Trilha QG • Villa & Resenha (0:47 – 1:07)'
+      src: 'assets/audio/03-qg.mp3',
+      label: '🎵 QG • Villa & Resenha'
     },
     vaquejada: {
-      videoId: '1Y8CqaMjQwY',
-      start: 188, // 3:08
-      end: 207,   // 3:27
-      label: '🎵 Trilha Vaquejada de Garanhuns (3:08 – 3:27)'
+      src: 'assets/audio/04-vaquejada.mp3',
+      label: '🎵 Vaquejada de Garanhuns'
     },
     dominguinhos: {
-      videoId: 'vAM1xXdRnH0',
-      start: 72, // 1:12
-      end: 89,   // 1:29
-      label: '🎵 Trilha Viva Dominguinhos (1:12 – 1:29)'
+      src: 'assets/audio/05-viva.mp3',
+      label: '🎵 Viva Dominguinhos'
     },
     fig: {
-      videoId: 'BUQG_KMT3PM',
-      start: 71, // 1:11
-      end: 84,   // 1:24
-      label: '🎵 Trilha FIG • Felipe Amorim (1:11 – 1:24)'
+      src: 'assets/audio/06-fig.mp3',
+      label: '🎵 Festival de Inverno'
     },
     carnaval: {
-      videoId: 'hUEtlUxhXu0',
-      start: 49, // 0:49
-      end: 75,   // 1:15
-      label: '🎵 Trilha Carnaval 2026 (0:49 – 1:15)'
+      src: 'assets/audio/07-carnaval.mp3',
+      label: '🎵 Carnaval 2026'
     },
     spotlight: {
-      videoId: 'eo8iUBYphGg',
-      start: 50, // 0:50
-      end: 76,   // 1:16
-      label: '🎵 Trilha Noite Clássica (0:50 – 1:16)'
+      src: 'assets/audio/08-noite-classica.mp3',
+      label: '🎵 Noite Clássica'
     },
     phrases: {
-      videoId: 'WC7KkwYUdC8',
-      start: 46, // 0:46
-      end: 70,   // 1:10
-      label: '🎵 Trilha Top 5 Frases (0:46 – 1:10)'
+      src: 'assets/audio/09-frases.mp3',
+      label: '🎵 Top 5 Frases do Ano'
     },
     gallery: {
-      videoId: 'Yr_aXbQDz_o',
-      start: 34, // 0:34
-      end: 55,   // 0:55
-      label: '🎵 Trilha 27 Registros (0:34 – 0:55)'
+      src: 'assets/audio/10-registros.mp3',
+      label: '🎵 27 Registros de 2026'
     },
     finale: {
-      videoId: '6IEjcMDUVq0',
-      start: 13, // 0:13
-      end: 40,   // 0:40
-      label: '🎵 Trilha Encerramento (0:13 – 0:40)'
+      src: 'assets/audio/11-final.mp3',
+      label: '🎵 Encerramento uz🅱️oyzinhos'
     }
   };
 
@@ -229,27 +206,29 @@
   const progressFills = [];
 
   /* =========================================================
-     CONTINUOUS SOUNDTRACK (YOUTUBE IFRAME API + LOCAL MP3 FALLBACK)
+     LOCAL HTML5 AUDIO SOUNDTRACK (ZERO ADS, INSTANT MOBILE)
      ========================================================= */
-  let ytPlayer = null;
-  let ytReady = false;
-  let pendingPlay = false;
+  const bgAudio = document.getElementById('bgAudio');
+  const preloadedSrcs = new Set();
   let isMusicPlaying = false;
   let userWantsSound = false;
-  let activeTrackKey = 'main'; // 'main' | key of SLIDE_TRACKS
-  let savedMainTime = 0;
+  let activeTrackKey = null;
 
   function getSlideTrackKey(idx = currentIndex) {
     const theme = slides[idx] && slides[idx].dataset.theme;
     if (theme === 'intro' || theme === 'roster') return 'opening';
-    return theme && SLIDE_TRACKS[theme] ? theme : 'main';
+    return theme && SLIDE_TRACKS[theme] ? theme : null;
   }
 
-  function formatTime(sec) {
-    if (!Number.isFinite(sec) || sec < 0) return '0:00';
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
-    return `${m}:${String(s).padStart(2, '0')}`;
+  function preloadTrackForSlide(idx) {
+    if (idx < 0 || idx >= slides.length) return;
+    const key = getSlideTrackKey(idx);
+    const track = key && SLIDE_TRACKS[key];
+    if (!track || preloadedSrcs.has(track.src)) return;
+    preloadedSrcs.add(track.src);
+    const a = new Audio();
+    a.preload = 'auto';
+    a.src = track.src;
   }
 
   function syncMusicUI(playing) {
@@ -257,82 +236,25 @@
     musicToggleBtn.classList.toggle('is-playing', playing);
     soundOnIcon.style.display = playing ? 'block' : 'none';
     soundOffIcon.style.display = playing ? 'none' : 'block';
-
-    if (vinylDisc) vinylDisc.classList.toggle('is-spinning', playing);
-    if (eqBars) eqBars.classList.toggle('is-idle', !playing);
-    if (trackStatusLabel) trackStatusLabel.textContent = playing ? 'TOCANDO AGORA 🔊' : 'PAUSADO • TOQUE PARA OUVIR';
-    if (mainPlayBtnText) mainPlayBtnText.textContent = playing ? '⏸ Pausar música' : '▶ Tocar agora nos Stories';
   }
 
-  function initYouTubePlayer() {
-    window.onYouTubeIframeAPIReady = () => {
-      ytPlayer = new window.YT.Player('ytPlayerMount', {
-        height: '200',
-        width: '200',
-        videoId: YT_VIDEO_ID,
-        playerVars: {
-          autoplay: 0,
-          controls: 0,
-          loop: 1,
-          playlist: YT_VIDEO_ID,
-          playsinline: 1,
-          rel: 0,
-          modestbranding: 1,
-          origin: window.location.origin.startsWith('http') ? window.location.origin : undefined
-        },
-        events: {
-          onReady: () => {
-            ytReady = true;
-            try {
-              ytPlayer.setVolume(85);
-            } catch {}
-            if (pendingPlay) {
-              pendingPlay = false;
-              playSoundtrack(true);
-            }
-          },
-          onStateChange: (ev) => {
-            const YTState = window.YT.PlayerState;
-            const customTrack = SLIDE_TRACKS[activeTrackKey];
-            if (ev.data === YTState.PLAYING) {
-              syncMusicUI(true);
-            } else if (ev.data === YTState.PAUSED) {
-              // Ignore transient pause right at custom clip end while looping
-              if (customTrack && userWantsSound) {
-                try {
-                  const t = ytPlayer.getCurrentTime() || 0;
-                  if (t >= customTrack.end - 0.6) {
-                    ytPlayer.seekTo(customTrack.start, true);
-                    ytPlayer.playVideo();
-                    return;
-                  }
-                } catch {}
-              }
-              syncMusicUI(false);
-            } else if (ev.data === YTState.ENDED) {
-              try {
-                if (customTrack) {
-                  ytPlayer.seekTo(customTrack.start, true);
-                  ytPlayer.playVideo();
-                } else {
-                  ytPlayer.seekTo(0, true);
-                  ytPlayer.playVideo();
-                }
-              } catch {}
-            }
-          },
-          onError: () => {
-            syncMusicUI(false);
-            if (trackStatusLabel) trackStatusLabel.textContent = 'ABRIR NO YOUTUBE / SPOTIFY';
-          }
-        }
-      });
-    };
+  function initAudioEngine() {
+    if (!bgAudio) return;
+    bgAudio.volume = 0.9;
+    bgAudio.loop = true;
+    bgAudio.addEventListener('play', () => syncMusicUI(true));
+    bgAudio.addEventListener('pause', () => syncMusicUI(false));
+    // Preload opening track immediately
+    bgAudio.src = SLIDE_TRACKS.opening.src;
+    activeTrackKey = 'opening';
+    preloadTrackForSlide(2);
+  }
 
-    const tag = document.createElement('script');
-    tag.src = 'https://www.youtube.com/iframe_api';
-    tag.async = true;
-    document.head.appendChild(tag);
+  function pauseBgAudio() {
+    if (bgAudio && !bgAudio.paused) {
+      bgAudio.pause();
+    }
+    syncMusicUI(false);
   }
 
   function isVideoSlide(idx = currentIndex) {
@@ -352,148 +274,68 @@
     if (sv && !sv.paused && activeTheme !== 'salves') sv.pause();
     if (jv && !jv.paused && activeTheme !== 'video-ano') jv.pause();
 
-    // On video slides (Salves or Vídeo do Ano), duck/pause background YouTube soundtrack
+    // Warm up the next slide's audio in the background for zero-gap transitions
+    preloadTrackForSlide(idx + 1);
+
+    // On video slides (Salves or Vídeo do Ano), pause background soundtrack
     if (isVideoSlide(idx)) {
-      if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
-        try {
-          if (activeTrackKey === 'main') {
-            const cur = ytPlayer.getCurrentTime();
-            if (Number.isFinite(cur) && cur > 0) savedMainTime = cur;
-          }
-          ytPlayer.pauseVideo();
-        } catch {}
-      }
-      syncMusicUI(false);
+      pauseBgAudio();
       return;
     }
 
     const targetKey = getSlideTrackKey(idx);
-    if (!ytReady || !ytPlayer) return;
-
-    // If returning from a video slide to the same track while sound is enabled, resume playback
-    if (targetKey === activeTrackKey) {
-      if (userWantsSound && !isMusicPlaying) {
-        try {
-          ytPlayer.unMute();
-          ytPlayer.playVideo();
-          syncMusicUI(true);
-        } catch {}
-      }
+    const track = targetKey && SLIDE_TRACKS[targetKey];
+    if (!bgAudio || !track) {
+      pauseBgAudio();
       return;
     }
 
-    // Save main track position only when leaving 'main'
-    if (activeTrackKey === 'main') {
-      try {
-        const cur = ytPlayer.getCurrentTime();
-        if (Number.isFinite(cur) && cur > 0) savedMainTime = cur;
-      } catch {}
+    const trackChanged = targetKey !== activeTrackKey;
+    if (trackChanged) {
+      activeTrackKey = targetKey;
+      bgAudio.pause();
+      bgAudio.src = track.src;
+      bgAudio.currentTime = 0;
+      bgAudio.load();
     }
 
-    activeTrackKey = targetKey;
-    const custom = SLIDE_TRACKS[targetKey];
-
-    if (custom) {
-      if (userWantsSound) {
-        try {
-          ytPlayer.unMute();
-          ytPlayer.setVolume(88);
-          ytPlayer.loadVideoById({
-            videoId: custom.videoId,
-            startSeconds: custom.start,
-            endSeconds: custom.end
-          });
-          syncMusicUI(true);
-          showToast(custom.label);
-        } catch {}
-      } else {
-        try {
-          ytPlayer.cueVideoById({
-            videoId: custom.videoId,
-            startSeconds: custom.start,
-            endSeconds: custom.end
-          });
-        } catch {}
-      }
-    } else {
-      if (userWantsSound) {
-        try {
-          ytPlayer.unMute();
-          ytPlayer.setVolume(85);
-          ytPlayer.loadVideoById({
-            videoId: YT_VIDEO_ID,
-            startSeconds: Math.floor(savedMainTime)
-          });
-          syncMusicUI(true);
-        } catch {}
-      } else {
-        try {
-          ytPlayer.cueVideoById({
-            videoId: YT_VIDEO_ID,
-            startSeconds: Math.floor(savedMainTime)
-          });
-        } catch {}
-      }
+    if (userWantsSound) {
+      bgAudio.play().then(() => {
+        syncMusicUI(true);
+      }).catch(() => {
+        syncMusicUI(false);
+      });
     }
   }
 
   function playSoundtrack(silentToast = false) {
     userWantsSound = true;
-    if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
-      try {
-        ytPlayer.unMute();
-        ytPlayer.setVolume(85);
-        const targetKey = getSlideTrackKey();
-        const custom = SLIDE_TRACKS[targetKey];
-
-        if (custom) {
-          if (activeTrackKey !== targetKey) {
-            activeTrackKey = targetKey;
-            ytPlayer.loadVideoById({
-              videoId: custom.videoId,
-              startSeconds: custom.start,
-              endSeconds: custom.end
-            });
-          } else {
-            const t = ytPlayer.getCurrentTime() || 0;
-            if (t < custom.start || t >= custom.end) {
-              ytPlayer.seekTo(custom.start, true);
-            }
-            ytPlayer.playVideo();
-          }
-          syncMusicUI(true);
-          if (!silentToast) showToast(custom.label);
-        } else {
-          if (activeTrackKey !== 'main') {
-            activeTrackKey = 'main';
-            ytPlayer.loadVideoById({
-              videoId: YT_VIDEO_ID,
-              startSeconds: Math.floor(savedMainTime)
-            });
-          } else {
-            ytPlayer.playVideo();
-          }
-          syncMusicUI(true);
-          if (!silentToast) showToast('🎵 Tocando: Super-Herói — Rey Vaqueiro');
-        }
-      } catch {
-        showToast('Toque no botão 🔊 para iniciar a música');
-      }
-    } else {
-      pendingPlay = true;
-      if (!silentToast) showToast('🎵 Carregando trilha sonora...');
+    if (isVideoSlide()) {
+      showToast('Este slide tem áudio próprio do vídeo 🎬');
+      return;
     }
+    const targetKey = getSlideTrackKey();
+    const track = targetKey && SLIDE_TRACKS[targetKey];
+    if (!bgAudio || !track) return;
+
+    if (activeTrackKey !== targetKey) {
+      activeTrackKey = targetKey;
+      bgAudio.src = track.src;
+      bgAudio.currentTime = 0;
+    }
+
+    bgAudio.play().then(() => {
+      syncMusicUI(true);
+      if (!silentToast) showToast(track.label);
+    }).catch(() => {
+      syncMusicUI(false);
+      showToast('Toque no botão 🔊 para liberar o som');
+    });
   }
 
   function pauseSoundtrack() {
     userWantsSound = false;
-    pendingPlay = false;
-    if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
-      try {
-        ytPlayer.pauseVideo();
-      } catch {}
-    }
-    syncMusicUI(false);
+    pauseBgAudio();
     showToast('🔇 Música pausada');
   }
 
@@ -504,32 +346,6 @@
       playSoundtrack(false);
     }
   }
-
-  // Sync live track progress bar & enforce strict segment loop on custom event tracks
-  setInterval(() => {
-    let cur = 0;
-    let dur = 198;
-    const custom = SLIDE_TRACKS[activeTrackKey];
-    if (ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
-      try {
-        cur = ytPlayer.getCurrentTime() || 0;
-        dur = ytPlayer.getDuration() || 198;
-        if (custom && userWantsSound && isMusicPlaying) {
-          if (cur >= custom.end || cur < custom.start - 1) {
-            ytPlayer.seekTo(custom.start, true);
-            ytPlayer.playVideo();
-          }
-        }
-      } catch {}
-    }
-    if (activeTrackKey === 'main') {
-      if (trackCurrentTime) trackCurrentTime.textContent = formatTime(cur);
-      if (trackDurationTime && dur > 0) trackDurationTime.textContent = formatTime(dur);
-      if (scrubberFill && dur > 0) {
-        scrubberFill.style.width = `${Math.min(100, (cur / dur) * 100)}%`;
-      }
-    }
-  }, 300);
 
   /* =========================================================
      HELPERS
@@ -919,11 +735,7 @@
       renderSalvePills();
 
       if (autoPlay) {
-        // Ensure background soundtrack stays paused when playing a Salve
-        if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
-          try { ytPlayer.pauseVideo(); } catch {}
-        }
-        syncMusicUI(false);
+        pauseBgAudio();
         videoEl.play().then(() => {
           playOverlay.classList.add('is-hidden');
         }).catch(() => {
@@ -936,10 +748,7 @@
 
     playOverlay.addEventListener('click', (e) => {
       e.stopPropagation();
-      if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
-        try { ytPlayer.pauseVideo(); } catch {}
-      }
-      syncMusicUI(false);
+      pauseBgAudio();
       watchedSalves.add(currentSalveIdx);
       renderSalvePills();
       videoEl.play().then(() => {
@@ -951,10 +760,7 @@
       playOverlay.classList.add('is-hidden');
       watchedSalves.add(currentSalveIdx);
       renderSalvePills();
-      if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
-        try { ytPlayer.pauseVideo(); } catch {}
-      }
-      syncMusicUI(false);
+      pauseBgAudio();
     });
 
     videoEl.addEventListener('pause', () => {
@@ -1016,12 +822,7 @@
     const playOverlay = document.getElementById('jpPlayOverlay');
     if (!videoEl || !playOverlay) return;
 
-    const pauseBg = () => {
-      if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
-        try { ytPlayer.pauseVideo(); } catch {}
-      }
-      syncMusicUI(false);
-    };
+    const pauseBg = () => pauseBgAudio();
 
     playOverlay.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -1499,11 +1300,9 @@
   function setupNavigation() {
     document.getElementById('startBtn').addEventListener('click', (e) => {
       e.stopPropagation();
-      const alreadyOpening = activeTrackKey === 'opening';
       userWantsSound = true;
-      if (!ytReady) pendingPlay = true;
       goToSlide(1);
-      if (alreadyOpening) playSoundtrack(false);
+      playSoundtrack(true);
     });
 
     prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
@@ -1580,7 +1379,7 @@
   /* =========================================================
      INIT
      ========================================================= */
-  initYouTubePlayer();
+  initAudioEngine();
   buildChrome();
   buildRoster();
   buildLineups();
