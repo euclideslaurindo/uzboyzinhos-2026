@@ -1315,11 +1315,11 @@
 
       ctx.fillStyle = '#111111';
       ctx.font = '700 21px "Space Mono", monospace';
-      ctx.fillText('🎵 HINO DO ANO', 581, 972);
-      ctx.font = '400 34px "Archivo Black", sans-serif';
-      ctx.fillText('SUPER-HERÓI', 581, 1028);
-      ctx.font = '700 26px "Space Grotesk", sans-serif';
-      ctx.fillText('Rey Vaqueiro', 581, 1084);
+      ctx.fillText('🎬 VÍDEO DO ANO', 581, 972);
+      ctx.font = '400 32px "Archivo Black", sans-serif';
+      ctx.fillText('JP DO MILHO 🅱️', 581, 1028);
+      ctx.font = '700 25px "Space Grotesk", sans-serif';
+      ctx.fillText('Mais vestiu a camisa', 581, 1084);
 
       // Balanço 2026 bar
       ctx.fillStyle = '#111111';
@@ -1399,7 +1399,7 @@
         '📊 Balanço: 43 rolês • +106k em gastos • 3 carros batidos • 121 fofocas',
         '🐎 Top Rolês: Vaquejada de Garanhuns, Viva Dominguinhos (Xand Avião), FIG (Felipe Amorim) e Carnaval 2026 (ngm rodou no drone 🚁🚫)',
         '📍 QG Oficial: Villa Sertaneja & Resenha Bar (15 aparições)',
-        '🎵 Hino do Ano: Super-Herói — Rey Vaqueiro',
+        '🎬 Vídeo do Ano: Jp do Milho (o Boyzin que mais vestiu a camisa)',
         '💬 Top Bordões: "ohhhhmds não é safada não, qm é sou eu" • "hoje é casa" • "xupaobagui" • "esse cara é louco" • "fexabocaxum"',
         '',
         '🙏 *Deus blinda uz🅱️oyzinhos* 🅱️'
