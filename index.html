@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0B0F" />
+  <title>uz🅱️oyzinhos • Retrospectiva 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- Hidden compliant YouTube IFrame Player host for continuous Stories soundtrack -->
+  <div class="yt-audio-host" aria-hidden="true">
+    <div id="ytPlayerMount"></div>
+  </div>
+
+  <main class="phone-shell" id="app">
+    <!-- Top Stories Bar & Controls -->
+    <header class="stories-chrome">
+      <div class="progress-track" id="progressTrack" role="tablist" aria-label="Progresso da retrospectiva"></div>
+      <div class="chrome-row">
+        <div class="brand-pill">
+          <span class="b-badge">B</span>
+          <span class="brand-name">uz🅱️oyzinhos</span>
+          <span class="brand-year">2026</span>
+        </div>
+        <div class="chrome-actions">
+          <button class="icon-btn music-toggle" id="musicToggleBtn" type="button" aria-label="Tocar ou silenciar música" title="Música: Super-Herói — Rey Vaqueiro">
+            <svg id="soundOnIcon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg id="soundOffIcon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+          <span class="slide-counter" id="slideCounter">1 / 14</span>
+          <button class="icon-btn" id="pauseBtn" type="button" aria-label="Pausar ou retomar avanço automático" title="Pausar/Retomar">
+            <svg id="pauseIcon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            <svg id="playIcon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="display:none"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <button class="icon-btn" id="menuBtn" type="button" aria-label="Abrir índice de slides" title="Índice">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Slides Viewport -->
+    <div class="slides-stage" id="slidesStage">
+
+      <!-- SLIDE 0: INTRO / CAPA -->
+      <section class="slide slide-intro is-active" data-theme="intro" data-duration="0">
+        <div class="zine-halftone" aria-hidden="true"></div>
+        <div class="zine-marquee" aria-hidden="true">
+          <span>SIDE A • GARANHUNS 2026 • 11 DIRETORES • 43 ROLÊS • MIXTAPE OFICIAL • </span>
+          <span>SIDE A • GARANHUNS 2026 • 11 DIRETORES • 43 ROLÊS • MIXTAPE OFICIAL • </span>
+        </div>
+
+        <div class="slide-inner intro-layout">
+          <div class="eyebrow-tag anim-up" style="--d:0.05s">
+            <span class="dot-live"></span> MIXTAPE // RETROSPECTIVA 2026
+          </div>
+
+          <h1 class="hero-title anim-up" style="--d:0.15s">
+            uz<span class="b-inline">B</span>oyzinhos
+            <span class="hero-sub">WRAPPED <span class="accent-lime">’26</span></span>
+          </h1>
+
+          <div class="polaroid-fan anim-pop" style="--d:0.28s">
+            <figure class="fan-card fan-left" data-photo="assets/photos/foto-17.jpg" data-caption="Viva Dominguinhos • Noite de Xand Avião">
+              <img src="assets/photos/foto-17.jpg" alt="Grupo no Viva Dominguinhos" />
+            </figure>
+            <figure class="fan-card fan-center" data-photo="assets/photos/foto-02.jpg" data-caption="QG Oficial • Villa Sertaneja & Resenha Bar">
+              <img src="assets/photos/foto-02.jpg" alt="Mesa cheia no QG" />
+              <figcaption>GARANHUNS ’26</figcaption>
+            </figure>
+            <figure class="fan-card fan-right" data-photo="assets/photos/foto-07.jpg" data-caption="Vaquejada de Garanhuns 2026">
+              <img src="assets/photos/foto-07.jpg" alt="Vaquejada de Garanhuns 2026" />
+            </figure>
+          </div>
+
+          <p class="intro-copy anim-up" style="--d:0.42s">
+            <strong>11 boyzinhos.</strong> <strong>43 rolês.</strong> <strong>+106k gastos.</strong><br/>
+            Um ano inteiro que não cabe num grupo de WhatsApp.
+          </p>
+
+          <button class="cta-primary anim-up" style="--d:0.54s" id="startBtn" type="button">
+            <span>DAR PLAY NA RETROSPECTIVA</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+
+          <p class="tap-hint anim-up" style="--d:0.65s">🔊 Ligue o som e curta a retrospectiva dos boyzinhos</p>
+        </div>
+      </section>
+
+      <!-- SLIDE 1: O ELENCO (11 INTEGRANTES / DIRETORIA) -->
+      <section class="slide slide-roster" data-theme="roster" data-duration="16000">
+        <div class="geo-stripe"></div>
+        <div class="slide-inner">
+          <div class="eyebrow-tag dark anim-up" style="--d:0.05s">ORGANOGRAMA OFICIAL • 11 INTEGRANTES</div>
+          <h2 class="slide-title anim-up" style="--d:0.12s">Diretoria do <span class="highlight-black">🅱️</span></h2>
+          <p class="slide-lead anim-up" style="--d:0.18s">A equipe executiva responsável por cada rolê e cada resenha de 2026.</p>
+
+          <div class="roster-grid" id="rosterGrid"></div>
+
+          <div class="roster-toast" id="rosterToast" aria-live="polite">
+            <span class="rt-text">Toque em um diretor para ver o cargo e o Instagram 📷</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: OS NÚMEROS DE 2026 -->
+      <section class="slide slide-stats" data-theme="stats" data-duration="25000">
+        <div class="stats-glow"></div>
+        <div class="slide-inner stats-layout">
+          <div>
+            <div class="eyebrow-tag anim-up" style="--d:0.05s">BALANÇO OFICIAL • 2026</div>
+            <h2 class="slide-title anim-up" style="--d:0.12s">Os Números<br/>do <span class="accent-lime">Ano</span></h2>
+            <p class="slide-lead anim-up" style="--d:0.18s">A auditoria oficial dos uz🅱️oyzinhos não mente:</p>
+          </div>
+
+          <div class="bento-stats">
+            <div class="bento-card bc-mint anim-pop" style="--d:0.22s">
+              <div class="bc-num count-up" data-target="43">0</div>
+              <div class="bc-label">ROLÊS FEITOS</div>
+              <div class="bc-sub">e ainda faltou agenda</div>
+            </div>
+
+            <div class="bento-card bc-gold anim-pop" style="--d:0.3s">
+              <div class="bc-num count-up" data-target="106" data-prefix="+" data-suffix="k">+0k</div>
+              <div class="bc-label">EM GASTOS</div>
+              <div class="bc-sub">o pix não teve descanso</div>
+            </div>
+
+            <div class="bento-card bc-red anim-pop" style="--d:0.38s">
+              <div class="bc-num count-up" data-target="3">0</div>
+              <div class="bc-label">CARROS BATIDOS</div>
+              <div class="bc-sub">o seguro entrou em choque</div>
+            </div>
+
+            <div class="bento-card bc-purple anim-pop" style="--d:0.46s">
+              <div class="bc-num count-up" data-target="121">0</div>
+              <div class="bc-label">FOFOCAS</div>
+              <div class="bc-sub">mais rápido que o G1</div>
+            </div>
+
+            <div class="bento-card bc-wide bc-green anim-pop" style="--d:0.54s">
+              <div class="bc-num">0</div>
+              <div class="bc-wide-text">
+                <div class="bc-label">MULHERES ENVOLVIDAS</div>
+                <div class="bc-sub">(exceto os casados com suas respectivas mulheres)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-verdict anim-up" style="--d:0.56s">
+            <span>VEREDITO 2026:</span> Prejuízo financeiro, lucro histórico 🅱️
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: QG OFICIAL — VILLA SERTANEJA & RESENHA BAR -->
+      <section class="slide slide-qg" data-theme="qg" data-duration="20000">
+        <div class="qg-rings"></div>
+        <div class="slide-inner qg-layout">
+          <div class="qg-top">
+            <div class="eyebrow-tag anim-up" style="--d:0.05s">📍 QG OFICIAL DO ANO</div>
+            <h2 class="slide-title qg-name anim-up" style="--d:0.14s">Villa Sertaneja<br/><span class="qg-amp">&amp; Resenha Bar</span></h2>
+          </div>
+
+          <div class="big-stat-wrap anim-pop" style="--d:0.24s">
+            <span class="big-stat-number count-up" id="villaCounter" data-target="15">0</span>
+            <div class="big-stat-meta">
+              <span class="big-stat-unit">APARIÇÕES</span>
+              <span class="big-stat-sub">somadas no ano de 2026</span>
+            </div>
+          </div>
+
+          <p class="qg-quote anim-up" style="--d:0.34s">
+            "Se o grupo ficou quieto na sexta ou no sábado, pode procurar na mesa do Villa ou do Resenha."
+          </p>
+
+          <div class="qg-gallery anim-up" style="--d:0.42s">
+            <button type="button" class="qg-photo qg-main" data-photo="assets/photos/foto-02.jpg" data-caption="Villa Sertaneja & Resenha Bar • Mesa lotada">
+              <img src="assets/photos/foto-02.jpg" alt="Mesa cheia no QG" />
+            </button>
+            <button type="button" class="qg-photo" data-photo="assets/photos/foto-06.jpg" data-caption="Resenha no QG">
+              <img src="assets/photos/foto-06.jpg" alt="Galera reunida na mesa" />
+            </button>
+            <button type="button" class="qg-photo" data-photo="assets/photos/foto-15.jpg" data-caption="Mais uma das 15 aparições">
+              <img src="assets/photos/foto-15.jpg" alt="Noite no bar com a galera" />
+            </button>
+            <button type="button" class="qg-photo" data-photo="assets/photos/foto-18.jpg" data-caption="Clássica foto da mesa">
+              <img src="assets/photos/foto-18.jpg" alt="Galera no QG" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: ROLÊ #1 — VAQUEJADA DE GARANHUNS 2026 -->
+      <section class="slide slide-role" data-theme="vaquejada" data-duration="19000">
+        <div class="role-glow glow-amber"></div>
+        <div class="slide-inner role-layout">
+          <div class="role-header anim-up" style="--d:0.05s">
+            <span class="rank-pill pill-amber">TOP ROLÊ #01</span>
+            <span class="role-loc">🐎 Garanhuns • 2026</span>
+          </div>
+
+          <h2 class="slide-title role-title anim-up" style="--d:0.12s">Vaquejada de<br/>Garanhuns</h2>
+
+          <div class="role-photos-trio vaquejada-trio anim-pop" style="--d:0.22s">
+            <button type="button" class="role-photo-card wide-card vaquejada-main" data-photo="assets/photos/foto-07.jpg" data-caption="Vaquejada de Garanhuns 2026 • Foto principal">
+              <img src="assets/photos/foto-07.jpg" alt="Foto principal da Vaquejada de Garanhuns 2026" />
+              <span class="photo-chip">Vaquejada 2026 🐎</span>
+            </button>
+            <button type="button" class="role-photo-card" data-photo="assets/photos/foto-04.jpg" data-caption="Vaquejada de Garanhuns 2026 • A tropa reunida">
+              <img src="assets/photos/foto-04.jpg" alt="Galera na Vaquejada de Garanhuns" />
+            </button>
+            <button type="button" class="role-photo-card" data-photo="assets/photos/foto-13.jpg" data-caption="Vaquejada de Garanhuns 2026 • Polaroid oficial">
+              <img src="assets/photos/foto-13.jpg" alt="Polaroid da Vaquejada de Garanhuns" />
+            </button>
+          </div>
+
+          <div class="lineup-card anim-up" style="--d:0.35s">
+            <div class="lineup-label">QUEM MARCOU PRESENÇA (4)</div>
+            <div class="lineup-chips" id="lineupVaquejada"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: ROLÊ #2 — VIVA DOMINGUINHOS (XAND AVIÃO) -->
+      <section class="slide slide-role" data-theme="dominguinhos" data-duration="17000">
+        <div class="role-glow glow-coral"></div>
+        <div class="slide-inner role-layout">
+          <div class="role-header anim-up" style="--d:0.05s">
+            <span class="rank-pill pill-coral">TOP ROLÊ #02</span>
+            <span class="role-loc">✈️ Noite de Xand Avião</span>
+          </div>
+
+          <h2 class="slide-title role-title anim-up" style="--d:0.12s">Viva<br/>Dominguinhos</h2>
+
+          <div class="role-photos-duo anim-pop" style="--d:0.22s">
+            <button type="button" class="role-photo-card primary-card" data-photo="assets/photos/foto-17.jpg" data-caption="Viva Dominguinhos • Noite de Xand Avião">
+              <img src="assets/photos/foto-17.jpg" alt="Viva Dominguinhos na arena" />
+              <span class="photo-chip">Viva Garanhuns 🔥</span>
+            </button>
+            <button type="button" class="role-photo-card secondary-card" data-photo="assets/photos/foto-09.jpg" data-caption="Viva Dominguinhos • A noite rendeu">
+              <img src="assets/photos/foto-09.jpg" alt="Viva Dominguinhos à noite" />
+            </button>
+          </div>
+
+          <div class="lineup-card anim-up" style="--d:0.35s">
+            <div class="lineup-label">PRESENTES NA MISSÃO (8)</div>
+            <div class="avatar-row" id="lineupDominguinhos"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: ROLÊ #3 — FIG (FELIPE AMORIM) -->
+      <section class="slide slide-role" data-theme="fig" data-duration="13000">
+        <div class="role-glow glow-cyan"></div>
+        <div class="slide-inner role-layout">
+          <div class="role-header anim-up" style="--d:0.05s">
+            <span class="rank-pill pill-cyan">TOP ROLÊ #03</span>
+            <span class="role-loc">❄️ Noite de Felipe Amorim</span>
+          </div>
+
+          <h2 class="slide-title role-title anim-up" style="--d:0.12s">Festival de Inverno<br/>de Garanhuns</h2>
+
+          <div class="role-photos-trio fig-trio anim-pop" style="--d:0.22s">
+            <button type="button" class="role-photo-card wide-card" data-photo="assets/photos/foto-16.jpg" data-caption="FIG 2026 — Noite de Felipe Amorim">
+              <img src="assets/photos/foto-16.jpg" alt="FIG 2026 Felipe Amorim" />
+              <span class="photo-chip">Frio de Garanhuns ❄️</span>
+            </button>
+            <button type="button" class="role-photo-card" data-photo="assets/photos/foto-08.jpg" data-caption="Noite gelada, resenha quente">
+              <img src="assets/photos/foto-08.jpg" alt="Noite no FIG" />
+            </button>
+            <button type="button" class="role-photo-card" data-photo="assets/photos/foto-10.jpg" data-caption="Bastidores do Festival">
+              <img src="assets/photos/foto-10.jpg" alt="Selfie de casaco" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: ROLÊ #4 — CARNAVAL 2026 -->
+      <section class="slide slide-role" data-theme="carnaval" data-duration="26000">
+        <div class="role-glow glow-magenta"></div>
+        <div class="slide-inner role-layout">
+          <div class="role-header anim-up" style="--d:0.05s">
+            <span class="rank-pill pill-carnaval">TOP ROLÊ #04</span>
+            <span class="role-loc">🎭 Carnaval 2026</span>
+          </div>
+
+          <h2 class="slide-title role-title anim-up" style="--d:0.12s">Carnaval 2026</h2>
+
+          <div class="carnaval-photos-stack anim-pop" style="--d:0.22s">
+            <button type="button" class="role-photo-card carnaval-main" data-photo="assets/photos/foto-22.jpg" data-caption="Carnaval 2026 • Foto principal — A resenha foi feita e ngm rodou no drone!">
+              <img src="assets/photos/foto-22.jpg" alt="Foto principal do Carnaval 2026" />
+              <span class="photo-chip">Folia 2026 🎭</span>
+            </button>
+            <button type="button" class="role-photo-card carnaval-sub" data-photo="assets/photos/foto-21.jpg" data-caption="Carnaval 2026 • A tropa no bloco">
+              <img src="assets/photos/foto-21.jpg" alt="Carnaval 2026 no bloco" />
+              <span class="photo-chip">No bloco 🔥</span>
+            </button>
+          </div>
+
+          <div class="carnaval-callout anim-up" style="--d:0.3s">
+            <div class="cc-line">
+              <span>🚁🚫</span>
+              <p>“A resenha foi feita e <strong>ngm rodou no drone!</strong>”</p>
+            </div>
+            <div class="cc-line cc-sub">
+              <span>💬</span>
+              <p>“eita vida apareceu dunada uma festa de reyvqueiro aq com os mlks”</p>
+            </div>
+          </div>
+
+          <div class="lineup-card anim-up" style="--d:0.38s">
+            <div class="lineup-label">TRIO NA FOLIA (3)</div>
+            <div class="lineup-chips" id="lineupCarnaval"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: CARD SEPARADO — DESTAQUE DA RESENHA (FOTO 03) -->
+      <section class="slide slide-spotlight" data-theme="spotlight" data-duration="26000">
+        <div class="role-glow glow-spotlight"></div>
+        <div class="slide-inner spotlight-layout">
+          <div class="eyebrow-tag anim-up" style="--d:0.05s">📸 REGISTRO EM DESTAQUE • 2026</div>
+          <h2 class="slide-title spotlight-title anim-up" style="--d:0.12s">Noite Clássica<br/>dos <span class="accent-lime">uz🅱️oyzinhos</span></h2>
+
+          <button type="button" class="spotlight-frame anim-pop" style="--d:0.22s" data-photo="assets/photos/foto-03.jpg" data-caption="Noite clássica dos uz🅱️oyzinhos • 2026">
+            <img src="assets/photos/foto-03.jpg" alt="Registro em destaque dos uzboyzinhos" />
+            <div class="spotlight-caption-bar">
+              <span class="spot-badge">🅱️ MEMÓRIA 2026</span>
+              <span class="spot-tap">Toque para ampliar</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: TOP 5 FRASES DO ANO -->
+      <section class="slide slide-phrases" data-theme="phrases" data-duration="24000">
+        <div class="phrases-bg-text" aria-hidden="true">BORDÕES 2026</div>
+        <div class="slide-inner">
+          <div class="eyebrow-tag dark anim-up" style="--d:0.05s">💬 DICIONÁRIO OFICIAL</div>
+          <h2 class="slide-title phrases-title anim-up" style="--d:0.12s">Top 5 Frases<br/>do Ano</h2>
+          <p class="slide-lead dark anim-up" style="--d:0.18s">Toque em cada pérola para certificar o bordão 🅱️</p>
+
+          <ol class="phrases-list" id="phrasesList">
+            <li class="phrase-item anim-up" style="--d:0.24s" data-emoji="😇">
+              <span class="phrase-rank">01</span>
+              <span class="phrase-text">“ohhhhmds não é safada não, qm é sou eu”</span>
+              <span class="phrase-stamp">CERTIFICADO 🅱️</span>
+            </li>
+            <li class="phrase-item anim-up" style="--d:0.34s" data-emoji="🏠">
+              <span class="phrase-rank">02</span>
+              <span class="phrase-text">“hoje é casa”</span>
+              <span class="phrase-stamp">CERTIFICADO 🅱️</span>
+            </li>
+            <li class="phrase-item anim-up" style="--d:0.44s" data-emoji="🤣">
+              <span class="phrase-rank">03</span>
+              <span class="phrase-text">“xupaobagui”</span>
+              <span class="phrase-stamp">CERTIFICADO 🅱️</span>
+            </li>
+            <li class="phrase-item anim-up" style="--d:0.54s" data-emoji="🤯">
+              <span class="phrase-rank">04</span>
+              <span class="phrase-text">“esse cara é louco”</span>
+              <span class="phrase-stamp">CERTIFICADO 🅱️</span>
+            </li>
+            <li class="phrase-item anim-up" style="--d:0.64s" data-emoji="🤐">
+              <span class="phrase-rank">05</span>
+              <span class="phrase-text">“fexabocaxum”</span>
+              <span class="phrase-stamp">CERTIFICADO 🅱️</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: MURAL COM TODAS AS 27 FOTOS -->
+      <section class="slide slide-gallery" data-theme="gallery" data-duration="0">
+        <div class="slide-inner gallery-layout">
+          <div class="gallery-head">
+            <div>
+              <div class="eyebrow-tag anim-up" style="--d:0.04s">📸 CÁPSULA DO TEMPO</div>
+              <h2 class="slide-title gallery-title anim-up" style="--d:0.1s">27 Registros de 2026</h2>
+            </div>
+            <span class="gallery-hint">Toque para ampliar</span>
+          </div>
+
+          <div class="gallery-filters" id="galleryFilters">
+            <button type="button" class="filter-chip is-active" data-filter="all">Todas (27)</button>
+            <button type="button" class="filter-chip" data-filter="shows">Shows</button>
+            <button type="button" class="filter-chip" data-filter="villa">Villa &amp; Resenha</button>
+            <button type="button" class="filter-chip" data-filter="resenha">Carnaval &amp; Futsal</button>
+          </div>
+
+          <div class="photo-grid" id="photoGrid"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: SALVES PROS uz🅱️oyzinhos (9 VÍDEOS) -->
+      <section class="slide slide-salves" data-theme="salves" data-duration="0">
+        <div class="salves-stripe" aria-hidden="true"></div>
+        <div class="slide-inner salves-layout">
+          <div class="salves-head">
+            <div>
+              <div class="eyebrow-tag anim-up" style="--d:0.04s">📼 FITA DE SALVES • 10 VÍDEOS</div>
+              <h2 class="slide-title salves-title anim-up" style="--d:0.1s">Salves pros <span class="salves-hl">🅱️</span></h2>
+            </div>
+            <span class="salve-badge" id="salveCounterBadge">01 / 10</span>
+          </div>
+
+          <div class="salve-deck anim-pop" style="--d:0.16s" id="salveDeck">
+            <div class="salve-video-wrap">
+              <video
+                id="salveVideo"
+                class="salve-video"
+                playsinline
+                webkit-playsinline
+                controls
+                preload="metadata"
+                src="assets/salves/salve-01.mp4"
+              ></video>
+              <button type="button" class="salve-play-overlay" id="salvePlayOverlay" aria-label="Reproduzir salve">
+                <span class="play-tri">▶</span>
+                <span class="play-lbl">ASSISTIR SALVE</span>
+              </button>
+            </div>
+
+            <div class="salve-meta-row">
+              <span class="salve-title-txt" id="salveTitleTxt">SALVE #01 • uz🅱️oyzinhos</span>
+              <span class="salve-audio-note">🔇 Trilha pausada</span>
+            </div>
+          </div>
+
+          <div class="salve-controls">
+            <button type="button" class="salve-step-btn" id="salvePrevBtn">← Anterior</button>
+            <button type="button" class="salve-step-btn primary" id="salveNextBtn">Próximo Salve →</button>
+          </div>
+
+          <div class="salve-pills" id="salvePills" role="tablist" aria-label="Escolher salve"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: VÍDEO DO ANO — PROTAGONIZADO POR JP -->
+      <section class="slide slide-video-ano" data-theme="video-ano" data-duration="0">
+        <div class="cinema-stripe" aria-hidden="true"></div>
+        <div class="slide-inner video-ano-layout">
+          <div class="va-head">
+            <div class="eyebrow-tag anim-up" style="--d:0.04s">🎬 OSCAR uz🅱️oyzinhos • 2026</div>
+            <h2 class="slide-title va-title anim-up" style="--d:0.1s">Vídeo do <span class="va-hl">Ano</span></h2>
+          </div>
+
+          <div class="va-star-card anim-up" style="--d:0.15s">
+            <img src="assets/avatars/jp.jpg" alt="Jp do Milho" class="va-avatar" />
+            <div class="va-star-info">
+              <span class="va-star-role">PROTAGONIZADO POR • Jp do Milho 🅱️</span>
+              <span class="va-star-title">🏆 O Boyzin que mais vestiu a camisa</span>
+            </div>
+          </div>
+
+          <div class="va-deck anim-pop" style="--d:0.22s">
+            <div class="salve-video-wrap">
+              <video
+                id="jpVideo"
+                class="salve-video"
+                playsinline
+                webkit-playsinline
+                controls
+                preload="metadata"
+                src="assets/videos/video-do-ano-jp.mp4"
+              ></video>
+              <button type="button" class="salve-play-overlay" id="jpPlayOverlay" aria-label="Assistir Vídeo do Ano">
+                <span class="play-tri va-tri">▶</span>
+                <span class="play-lbl">ASSISTIR VÍDEO DO ANO</span>
+              </button>
+            </div>
+            <div class="salve-meta-row">
+              <span class="salve-title-txt">🎞️ CENA OFICIAL • 2026</span>
+              <span class="salve-audio-note">🔇 Trilha pausada</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: CARD FINAL COMPARTILHÁVEL -->
+      <section class="slide slide-finale" data-theme="finale" data-duration="0">
+        <div class="finale-confetti" id="finaleConfetti" aria-hidden="true"></div>
+        <div class="slide-inner finale-layout">
+          <div class="wrapped-card" id="wrappedCard">
+            <div class="wc-top">
+              <span class="wc-badge">🅱️ WRAPPED 2026</span>
+              <span class="wc-group">uz🅱️oyzinhos</span>
+            </div>
+
+            <div class="wc-collage">
+              <img src="assets/photos/foto-07.jpg" alt="Vaquejada" />
+              <img src="assets/photos/foto-17.jpg" alt="Viva Dominguinhos" />
+              <img src="assets/photos/foto-16.jpg" alt="FIG" />
+              <img src="assets/photos/foto-22.jpg" alt="Carnaval 2026" />
+            </div>
+
+            <div class="wc-stats-grid">
+              <div class="wc-stat">
+                <span class="wc-label">TOP ROLÊS</span>
+                <ul class="wc-list">
+                  <li>1. Vaquejada de Garanhuns</li>
+                  <li>2. Viva Dominguinhos (Xand)</li>
+                  <li>3. FIG (Felipe Amorim)</li>
+                  <li>4. Carnaval 2026 (0 drone 🚁)</li>
+                </ul>
+              </div>
+              <div class="wc-stat">
+                <span class="wc-label">QG OFICIAL</span>
+                <div class="wc-val">Villa &amp; Resenha</div>
+                <div class="wc-small">15 aparições no ano</div>
+
+                <span class="wc-label" style="margin-top:8px">HINO DO ANO</span>
+                <div class="wc-val">Super-Herói</div>
+                <div class="wc-small">Rey Vaqueiro</div>
+              </div>
+            </div>
+
+            <div class="wc-numbers-strip">
+              <span><strong>43</strong> rolês</span>
+              <span><strong>+106k</strong> gastos</span>
+              <span><strong>3</strong> batidas</span>
+              <span><strong>121</strong> fofocas</span>
+            </div>
+
+            <div class="wc-quote-bar">
+              <span>TOP BORDÃO:</span> “ohhhhmds não é safada não, qm é sou eu”
+            </div>
+
+            <div class="wc-blessing">
+              <span class="blessing-line">🙏 Deus blinda uz🅱️oyzinhos</span>
+            </div>
+          </div>
+
+          <div class="finale-actions">
+            <button type="button" class="cta-primary finale-btn" id="downloadCardBtn">
+              <span>📸 Baixar Card pros Stories</span>
+            </button>
+            <div class="finale-row-3">
+              <button type="button" class="secondary-btn" id="copyIgBtn">📷 Copiar @s</button>
+              <button type="button" class="secondary-btn" id="shareWaBtn">📲 No Grupo</button>
+              <button type="button" class="secondary-btn" id="restartBtn">🔄 Reassistir</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Mobile Navigation Pill -->
+    <nav class="bottom-nav" aria-label="Navegação entre slides">
+      <button type="button" class="nav-arrow" id="prevBtn" aria-label="Slide anterior">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div class="nav-label" id="navLabel">Introdução</div>
+      <button type="button" class="nav-arrow" id="nextBtn" aria-label="Próximo slide">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </nav>
+
+    <!-- Slide Index Drawer -->
+    <aside class="index-drawer" id="indexDrawer" aria-hidden="true">
+      <div class="drawer-backdrop" id="drawerBackdrop"></div>
+      <div class="drawer-panel">
+        <div class="drawer-head">
+          <h3>Retrospectiva 2026</h3>
+          <button type="button" class="icon-btn" id="closeDrawerBtn" aria-label="Fechar índice">✕</button>
+        </div>
+        <div class="drawer-list" id="drawerList"></div>
+      </div>
+    </aside>
+
+    <!-- Fullscreen Photo Lightbox -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <button type="button" class="lb-close" id="lbClose" aria-label="Fechar foto">✕</button>
+      <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Foto anterior">‹</button>
+      <figure class="lb-figure">
+        <img id="lbImg" src="" alt="Foto ampliada" />
+        <figcaption id="lbCaption"></figcaption>
+      </figure>
+      <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Próxima foto">›</button>
+    </div>
+  </main>
+
+  <!-- Floating burst container -->
+  <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
+  <!-- Toast feedback -->
+  <div class="global-toast" id="globalToast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
